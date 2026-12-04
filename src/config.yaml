@@ -1,0 +1,38 @@
+seed: 100
+
+published_model: rus9/swedish-grammaticality-modernbert-large
+published_revision: 9342a61709ee5bb7b9eca5d64ae412068a6a6480
+scoring_batch_size: 128
+scoring_max_length: 512
+
+training_batch_size: 32
+training_max_length: 128
+weight_decay: 0.01
+warmup_ratio: 0.1
+grad_clip: 1.0
+
+runs:
+  base:
+    model: AI-Sweden-Models/ModernBERT-base
+    revision: 0bf738233da3c1bd32bc88cdbeb2c2c01dbac0eb
+    data: artifacts/dataset/train_no_degraded.jsonl
+    epochs: 3
+    lr: 3.0e-5
+  large:
+    model: AI-Sweden-Models/ModernBERT-large
+    revision: 0a09cfa4497b5bd27de448bdfee168f300dea96d
+    data: artifacts/dataset/train_no_degraded.jsonl
+    epochs: 3
+    lr: 2.0e-5
+  degraded:
+    model: AI-Sweden-Models/ModernBERT-large
+    revision: 0a09cfa4497b5bd27de448bdfee168f300dea96d
+    data: artifacts/dataset/train.jsonl
+    epochs: 3
+    lr: 2.0e-5
+  starter:
+    model: artifacts/models/degraded
+    revision: null
+    data: artifacts/inputs/orig_train.jsonl
+    epochs: 2
+    lr: 3.0e-5
